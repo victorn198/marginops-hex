@@ -1,12 +1,11 @@
-# Dados: reproduzir a fonte ou conferir uma decisão
+# Dados: verificar o snapshot ou preparar outro candidato
 
-**Entradas.** Para auditoria, comece pelo [manifesto publicado](../data/published/manifest.json) e pelos arquivos indicados em `tables.*.file`; para o simulador e a previsão, o verificador usa [sales.parquet](../data/published/sales.parquet). Os [critérios históricos](../docs/hex-review-checkpoints.md) servem de referência, não de novos resultados.
+**Para reproduzir a decisão, não republique nada.** Parta do [manifesto](../data/published/manifest.json), dos oito Parquets versionados e do [contrato independente das tabelas e colunas](published_schema.json). Use um ambiente virtual CPython 3.12.
 
-**Processo.** Execute comandos na raiz, em cópia de trabalho isolada: os verificadores reescrevem seus relatórios.
+| Tarefa | Processo | Critério de aceite |
+|---|---|---|
+| Conferir a base e os números mostrados no caso | Na raiz: `python -m pip install -r requirements-verify.txt`, depois `python tools/verify.py`. O [coordenador](verify.py) compara a execução de hoje com os [registros históricos](../outputs/verification/). | Código de saída zero; `outputs/local/verification/last-run.json` e o `run.json` da pasta indicada por ele trazem `status: passed` e ambos os relatórios. Uma execução antiga não certifica o código atual. |
+| Localizar uma divergência | [verify_source.py](verify_source.py) verifica o inventário físico e o manifesto e chama [verify_lineage.py](verify_lineage.py) para comparar cada item. [verify_decisions.py](verify_decisions.py) recalcula cenários, preço/volume/mix, coortes e previsão. | Identifique a chave, o ano ou a janela. Confira os [critérios e limites](../docs/decision-verification.md). Execute `python -m unittest discover -s tests -v`; não contorne o erro editando o JSON histórico. |
+| Gerar um **candidato local**, sem alterar a base publicada | [prepare_source.py](prepare_source.py) lê o release SQLBI ou `--archive caminho.7z`, verifica o checksum **antes** de extrair com 7zz/7z e usa por padrão `data/source/prepared`. [publish_dataset.py](publish_dataset.py) projeta as oito tabelas e somente as colunas revisadas em `outputs/local/publication-candidate`, com cópia de [DATA_LICENSE](../DATA_LICENSE). Use `--help` para destinos novos. | Entrada íntegra, schema e contagens verificados. Os dois comandos recusam sobrescrever um destino; não atualizam dados do Git nem publicam no Hex. Para uma promoção futura, compare tipos, cobertura e conteúdo por tabela, não apenas bytes do escritor Parquet. |
 
-1. Para auditar um snapshot existente, pule a aquisição. Rode `python tools/verify_source.py` (DuckDB) e depois `python tools/verify_decisions.py` (DuckDB, NumPy e pandas). O primeiro confere hashes, granularidade, chaves e valores; o segundo recalcula decomposição, cenários e previsão.
-2. Só para preparar **outro** snapshot, consulte [prepare_source.py](prepare_source.py) e [publish_dataset.py](publish_dataset.py). A aquisição usa o 7-Zip em `C:/Program Files/7-Zip/7z.exe`, a rede e `data/source/` local, ignorado pelo Git. A publicação lê o material extraído, projeta os clientes, reescreve os Parquets e o manifesto e atualiza `DATA_LICENSE`. Não é uma etapa necessária para conferir um KPI e não atualiza o aplicativo Hex.
-
-**Saídas.** [source-checks.json](../outputs/verification/source-checks.json) e [decision-checks.json](../outputs/verification/decision-checks.json) são produtos dos verificadores; não corrija um número editando esses JSONs.
-
-**Aceite.** Em uma execução de auditoria, o revisor confirma que ambos os comandos terminaram sem erro e produziram `status: passed` nos dois relatórios desta execução. Se falharem, registre a asserção e pare antes de propagar números ao Hex.
+**Evidência imutável.** O notebook usa o snapshot `eb9985f`. Preserve `data/published/`, `DATA_LICENSE`, relatórios e capturas históricos. Um relatório novo atesta somente o que sua execução mediu. Para mudanças na arquitetura, leia a [decisão sobre Hex, DuckDB e Python](../docs/decisao-arquitetura.md).

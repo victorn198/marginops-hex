@@ -1,0 +1,99 @@
+{
+  "currencyexchange": [
+    "Date",
+    "FromCurrency",
+    "ToCurrency",
+    "Exchange"
+  ],
+  "customer": [
+    "CustomerKey",
+    "GeoAreaKey",
+    "StartDT",
+    "EndDT",
+    "Continent",
+    "City",
+    "StateFull",
+    "Country",
+    "CountryFull"
+  ],
+  "date": [
+    "Date",
+    "DateKey",
+    "Year",
+    "YearQuarter",
+    "YearQuarterNumber",
+    "Quarter",
+    "YearMonth",
+    "YearMonthShort",
+    "YearMonthNumber",
+    "Month",
+    "MonthShort",
+    "MonthNumber",
+    "DayofWeek",
+    "DayofWeekShort",
+    "DayofWeekNumber",
+    "WorkingDay",
+    "WorkingDayNumber"
+  ],
+  "orderrows": [
+    "OrderKey",
+    "RowNumber",
+    "ProductKey",
+    "Quantity",
+    "UnitPrice",
+    "NetPrice",
+    "UnitCost"
+  ],
+  "orders": [
+    "OrderKey",
+    "CustomerKey",
+    "StoreKey",
+    "DT",
+    "DeliveryDate",
+    "CurrencyCode"
+  ],
+  "product": [
+    "ProductKey",
+    "ProductCode",
+    "ProductName",
+    "Manufacturer",
+    "Brand",
+    "Color",
+    "WeightUnit",
+    "Weight",
+    "Cost",
+    "Price",
+    "CategoryKey",
+    "CategoryName",
+    "SubCategoryKey",
+    "SubCategoryName"
+  ],
+  "sales": [
+    "OrderKey",
+    "LineNumber",
+    "OrderDate",
+    "DeliveryDate",
+    "CustomerKey",
+    "StoreKey",
+    "ProductKey",
+    "Quantity",
+    "UnitPrice",
+    "NetPrice",
+    "UnitCost",
+    "CurrencyCode",
+    "ExchangeRate"
+  ],
+  "store": [
+    "StoreKey",
+    "StoreCode",
+    "GeoAreaKey",
+    "CountryCode",
+    "CountryName",
+    "State",
+    "OpenDate",
+    "CloseDate",
+    "Description",
+    "SquareMeters",
+    "Status"
+  ]
+}

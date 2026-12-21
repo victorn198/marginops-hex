@@ -16,7 +16,7 @@ Uma diretoria comercial quer entender por que a receita diminuiu, quais componen
 | Margem bruta ponderada | 55,8975% | 56,0379% |
 | Pedidos distintos | 163.695 | 161.802 |
 
-Receita e lucro bruto caíram, enquanto a margem percentual subiu ligeiramente. Avaliar apenas o percentual de margem deixaria de mostrar a redução do resultado absoluto.
+O lucro bruto caiu US$ 13,60 milhões, apesar de a margem subir de 55,90% para 56,04%. Para a diretoria, o percentual isolado sugeriria uma melhora e esconderia a queda absoluta. [Conferir os totais anuais na reconciliação](../outputs/verification/source-checks.json).
 
 A receita diminuiu **US$ 25.091.298,10**. Uma decomposição simétrica de Shapley, com as seis ordens possíveis de alteração dos fatores, atribui aritmeticamente a diferença a:
 
@@ -39,6 +39,8 @@ Partindo do conjunto completo de 2025, um desconto **adicional de 5%**, inflaç�
 
 O volume necessário para preservar o lucro bruto seria **20,1455% maior**. Esse é um ponto de equilíbrio matemático, não uma previsão de resposta do cliente. O simulador permite variar essas premissas e verificar o resultado.
 
+**Recomendação.** Se preservar o lucro bruto é condição para aprovar a promoção, não a aprove contando com apenas 15% mais unidades. Antes de ampliar o desconto, teste se há evidência para superar o ponto de equilíbrio; não trate o volume necessário como uma estimativa de elasticidade. A [captura do cenário](../outputs/screens/published-scenario.png) e os [valores calculados sem arredondamento de tela](../outputs/verification/decision-checks.json) documentam o mesmo recorte.
+
 Fórmula: `lucro_cenário = (1 + aumento_volume) × [receita_base × (1 - desconto_adicional) - custo_base × (1 + inflação_custo)]`.
 
 ## Validação de previsão
@@ -59,7 +61,7 @@ Nesse teste, a referência sazonal teve WAPE de **4,4446%** e MAE de **US$ 264.5
 
 ## Reprodutibilidade
 
-O manifesto em `data/published/manifest.json` registra arquivos, hashes SHA256, contagens e período. `tools/verify_source.py` reconcilia as representações e confere um mês com aritmética Decimal independente. `tools/verify_decisions.py` registra os testes da decomposição, do cenário e da validação temporal. Os resultados completos estão em `outputs/verification/`.
+Siga o [comando de reprodução na raiz](../README.md#reproduzir-os-cálculos-sem-uma-conta-no-hex). O [manifesto](../data/published/manifest.json) identifica arquivos, hashes e contagens. A [verificação das fontes](../tools/verify_source.py) reconcilia as duas representações dos pedidos e confere um mês com aritmética Decimal. A [verificação das decisões](../tools/verify_decisions.py) recalcula a decomposição, o cenário e as métricas de validação temporal. Os relatórios gerados na máquina são separados das evidências de publicações anteriores.
 
 Fontes: [SQLBI Contoso](https://docs.sqlbi.com/contoso-data-generator/), [gerador de preços e custos](https://github.com/sql-bi/Contoso-Data-Generator-V2/blob/main/DatabaseGenerator/Engine.cs), [snapshot utilizado](https://github.com/victorn198/marginops-hex/tree/eb9985f/data/published).
 
@@ -70,4 +72,4 @@ O aplicativo está [publicado no Hex](https://app.hex.tech/019fb7c2-0139-75db-a7
 
 O teste publicado de 2024, todos os mercados/categorias, concluiu com WAPE ridge de 24,5703% e referência sazonal de 42,1914%, consistentes entre indicadores, tabela e narrativa. Isso também demonstra que a comparação não força a mesma técnica a vencer em todos os recortes.
 
-Os controles são nativos do Hex. SQL e Python ficam no notebook; o aplicativo apresenta resultados e métodos sem expor os códigos de cada célula. O repositório guarda a preparação e as verificações independentes; a exportação nativa YAML ainda não foi recuperada nesta sessão.
+Os controles são nativos do Hex. SQL e Python ficam no notebook; o aplicativo apresenta resultados e métodos sem expor os códigos de cada célula. O repositório guarda a preparação e as verificações independentes; não há um arquivo YAML integral disponível no Git que permita reconstruir o projeto Hex.
