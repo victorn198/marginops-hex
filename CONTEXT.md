@@ -1,0 +1,11 @@
+# MarginOps: mapa do aplicativo e do repositório
+
+O notebook e a aplicação publicada vivem **no Hex**. Este Git guarda a base sintética Contoso, os verificadores independentes e trechos das células de apresentação. Não há exportação completa do notebook aqui: não se recompõe a aplicação simplesmente executando este repositório.
+
+| Tarefa | Caminho de trabalho | Evidência de saída |
+|---|---|---|
+| Conferir um número, sem baixar a base novamente | [Contrato de dados](tools/CONTEXT.md) → [manifesto das oito tabelas](data/published/manifest.json) | [Reconciliação](outputs/verification/source-checks.json) e [testes de decisão](outputs/verification/decision-checks.json) |
+| Alterar apresentação de uma aba | [Contrato de apresentação](design/CONTEXT.md) → célula da aba | [Evidência da revisão compacta](outputs/design-compact/verification.json) |
+| Interpretar uma conclusão ou planejar uma revisão nativa | [Caso de negócio](docs/business-case-study.md), [guia operacional](docs/hex-operating-guide.md), [critérios de revisão](docs/hex-review-checkpoints.md) | [Página do projeto e link público](README.md) |
+
+**Limites de mudança.** O [brief nativo](docs/hex-agent-build-brief.md) fixa o snapshot pelo commit `eb9985f`. Conserve o caminho `data/published/`, a [licença dos dados](DATA_LICENSE) e as evidências antigas. Um novo relatório local comprova uma execução local, não uma nova publicação do Hex. Os diretórios atuais continuam nos mesmos lugares porque scripts, links públicos e o notebook dependem desses caminhos.
