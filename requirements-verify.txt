@@ -1,0 +1,4 @@
+# Tested verification environment: CPython 3.12. Not required by the hosted Hex app.
+duckdb==2.0.1
+numpy==2.3.5
+pandas==2.2.3

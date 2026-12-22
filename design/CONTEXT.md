@@ -4,7 +4,7 @@
 
 **Processo.**
 1. Identifique a aba e se a mudança é no componente compartilhado, na chamada da aba ou na tabela de apresentação. Para mudança de métrica, pare aqui e consulte o [contrato dos cálculos](../tools/CONTEXT.md).
-2. Altere o trecho correspondente; revise a célula com os dados e controles nativos em prévia do Hex. Não trate um arquivo isolado como aplicação executável nem substitua um dataframe por valores de exemplo.
+2. No layout compacto, mantenha o trecho de [presentation.py](compact/presentation.py) idêntico à cópia embutida em [introduction.py](compact/introduction.py). Rode `python -m unittest discover -s tests -p test_scenario_presentation.py -v`. Para o simulador, verifique que números não invadem a célula vizinha a 320 e 390 px e que o desktop mantém as quatro colunas. Altere o trecho correspondente; revise a célula com os dados e controles nativos em prévia do Hex. Não trate um arquivo isolado como aplicação executável nem substitua um dataframe por valores de exemplo.
 3. Compare a prévia com a [revisão anterior](../outputs/design-compact/verification.json) e os [critérios de revisão](../docs/hex-review-checkpoints.md). Testar uma prévia não publica uma versão.
 
 **Saída.** Trecho de célula Python/SQL revisado e, quando a prévia for realmente exercitada, evidência identificando a aba e os filtros. Não sobrescreva capturas antigas para simular uma execução nova.

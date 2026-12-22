@@ -8,7 +8,9 @@ _dc_css = '''<style>
 .dc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;border-bottom:1px solid #dfe8ef;padding-bottom:8px}.dc h2{font-size:19px;letter-spacing:-.5px;margin:0}.dc-scope{font-size:10px;color:#647b8d}.dc-sub{font-size:10px;color:#687f91;margin:4px 0}
 .dc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 12px}.dc-card{border:1px solid #dce6ed;border-radius:7px;padding:9px 11px;background:#f9fbfc;min-width:0}.dc-label{font-size:9px;color:#5f788c;font-weight:600;text-transform:uppercase;letter-spacing:.3px}.dc-value{font-size:22px;font-weight:700;letter-spacing:-.6px;line-height:1.2;margin:4px 0;white-space:nowrap}.dc-delta{font-size:10px;color:#5e7384}.dc-up{color:#147a66}.dc-down{color:#ab5961}
 .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dc-three{grid-template-columns:1.15fr 1fr 1fr}.dc-panel{min-width:0;border:1px solid #e0e8ee;border-radius:7px;background:white;overflow:hidden}.dc-panel h3{font-size:12px;margin:9px 12px 0;font-weight:650}.dc-note{font-size:10px;background:#eff6f5;border-left:3px solid #298d7c;padding:7px 10px;margin:8px 0;color:#35586a}.dc details{font-size:11px;border-top:1px solid #e1e9ef;margin-top:9px;padding-top:7px}.dc summary{cursor:pointer;color:#426477;font-weight:600}.dc details p,.dc details pre{font:11px/1.5 Inter,Arial,sans-serif;white-space:pre-wrap;margin:8px 0;color:#5d7181}.dc-table{overflow:auto;max-height:285px}.dc table{border-collapse:collapse;width:100%;font-size:10px;text-align:left}.dc th{background:#edf3f7;color:#426077;white-space:nowrap;font-weight:600}.dc td,.dc th{padding:6px 9px;border-bottom:1px solid #e8eef2}.dc-caption{font-size:10px;color:#6b8091;margin:5px 0}
-@media(max-width:760px){.dc-three{grid-template-columns:1fr}.dc-grid{grid-template-columns:1fr}.dc-head{align-items:flex-start;flex-direction:column;gap:3px}.dc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dc-value{font-size:20px}}
+.dc-scenario-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dc-scenario-kpis .dc-label{font-size:11px}.dc-scenario-verdict{font-size:13px;line-height:1.45}.dc-scenario-verdict h3{font-size:14px;margin:0 0 4px}.dc-scenario-verdict p{margin:0}
+@media(max-width:760px){.dc-kpis.dc-scenario-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-scenario-kpis .dc-value{white-space:normal;overflow-wrap:anywhere}.dc-three{grid-template-columns:1fr}.dc-grid{grid-template-columns:1fr}.dc-head{align-items:flex-start;flex-direction:column;gap:3px}.dc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dc-value{font-size:20px}}
 </style>'''
 
 def _dc_doc(title, scope, body):
@@ -99,11 +101,11 @@ def _dc_forecast(figure, metrics, forecast, scope, note):
 def _dc_scenario_header(sim, scope):
     r=sim.iloc[0]
     specs=[('Receita do cenário',r.receita_liquida_cenario,'usd'),('Lucro bruto',r.lucro_bruto_cenario,'usd'),('Margem bruta',r.margem_cenario,'pct'),('Volume necessário',r.uplift_necessario,'pct')]
-    body='<div class="dc-kpis" style="grid-template-columns:repeat(4,1fr)">'+''.join(_dc_card(label,_dc_num(value,kind),'Cenário hipotético') for label,value,kind in specs)+'</div>'
+    body='<div class="dc-kpis dc-scenario-kpis" role="group" aria-label="Indicadores do cenário hipotético">'+''.join(_dc_card(label,_dc_num(value,kind),'Cenário hipotético') for label,value,kind in specs)+'</div>'
     return _dc_doc('Simulador de margem',scope,body)
 
 def _dc_scenario_plots(sensitivity, curve, message):
-    body='<div class="dc-note">'+_dc_e(message.replace('**',''))+'</div><div class="dc-grid">'+_dc_plot(sensitivity,'Volume necessário · desconto × custo',255)+_dc_plot(curve,'Δ lucro bruto × volume assumido',255)+'</div>'
+    body='<section class="dc-note dc-scenario-verdict" aria-label="Decisão do cenário"><h3>O volume assumido preserva o lucro bruto?</h3><p>'+_dc_e(message.replace('**',''))+'</p></section><div class="dc-grid">'+_dc_plot(sensitivity,'Volume necessário · desconto × custo',255)+_dc_plot(curve,'Δ lucro bruto × volume assumido',255)+'</div>'
     body+=_dc_details('Premissas e fórmulas','Receita = N0 × (1−desconto) × (1+volume). CPV = C0 × (1+custo) × (1+volume). Lucro bruto = receita − CPV. Volume necessário = GP0 / [N0(1−desconto) − C0(1+custo)] − 1. Sem solução positiva e finita quando a contribuição unitária é nula ou negativa. Mix constante; volume é uma premissa, não elasticidade estimada. Altere as três premissas e pressione Run.')
     return _dc_HTML(_dc_css+'<main class="dc">'+body+'</main>')
 
