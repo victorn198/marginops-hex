@@ -8,21 +8,35 @@ _dc_css = '''<style>
 .dc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;border-bottom:1px solid #dfe8ef;padding-bottom:8px}.dc h2{font-size:19px;letter-spacing:-.5px;margin:0}.dc-scope{font-size:10px;color:#647b8d}.dc-sub{font-size:10px;color:#687f91;margin:4px 0}
 .dc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 12px}.dc-card{border:1px solid #dce6ed;border-radius:7px;padding:9px 11px;background:#f9fbfc;min-width:0}.dc-label{font-size:9px;color:#5f788c;font-weight:600;text-transform:uppercase;letter-spacing:.3px}.dc-value{font-size:22px;font-weight:700;letter-spacing:-.6px;line-height:1.2;margin:4px 0;white-space:nowrap}.dc-delta{font-size:10px;color:#5e7384}.dc-up{color:#147a66}.dc-down{color:#ab5961}
 .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dc-three{grid-template-columns:1.15fr 1fr 1fr}.dc-panel{min-width:0;border:1px solid #e0e8ee;border-radius:7px;background:white;overflow:hidden}.dc-panel h3{font-size:12px;margin:9px 12px 0;font-weight:650}.dc-note{font-size:10px;background:#eff6f5;border-left:3px solid #298d7c;padding:7px 10px;margin:8px 0;color:#35586a}.dc details{font-size:11px;border-top:1px solid #e1e9ef;margin-top:9px;padding-top:7px}.dc summary{cursor:pointer;color:#426477;font-weight:600}.dc details p,.dc details pre{font:11px/1.5 Inter,Arial,sans-serif;white-space:pre-wrap;margin:8px 0;color:#5d7181}.dc-table{overflow:auto;max-height:285px}.dc table{border-collapse:collapse;width:100%;font-size:10px;text-align:left}.dc th{background:#edf3f7;color:#426077;white-space:nowrap;font-weight:600}.dc td,.dc th{padding:6px 9px;border-bottom:1px solid #e8eef2}.dc-caption{font-size:10px;color:#6b8091;margin:5px 0}
+.dc-decision h3{font-size:16px;margin:0 0 5px}.dc-decision p{margin:0}.dc-rules{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:12px;padding:9px 0}.dc-rules a{color:#145777;text-underline-offset:3px;padding:5px 0}
 .dc-scenario-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dc-scenario-kpis .dc-label{font-size:11px}.dc-scenario-verdict{font-size:13px;line-height:1.45}.dc-scenario-verdict h3{font-size:14px;margin:0 0 4px}.dc-scenario-verdict p{margin:0}
 @media(max-width:760px){.dc-kpis.dc-scenario-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-scenario-kpis .dc-value{white-space:normal;overflow-wrap:anywhere}.dc-three{grid-template-columns:1fr}.dc-grid{grid-template-columns:1fr}.dc-head{align-items:flex-start;flex-direction:column;gap:3px}.dc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dc-value{font-size:20px}}
 </style>'''
 
 def _dc_doc(title, scope, body):
-    return _dc_HTML(_dc_css + '<main class="dc"><header class="dc-head"><h2>' + _dc_e(title) + '</h2><span class="dc-scope">' + _dc_e(str(scope)) + '</span></header>' + body + '</main>')
+    guides = {
+        'MarginOps · visão executiva': [('FIN05','Lucro'),('FIN06','Margem'),('FIN08','Ticket')],
+        'Motores de resultado': [('FIN12','Contribuições'),('DRV02','Mix')],
+        'Clientes e coortes': [('COO02','Atividade'),('COO03','Recompra em 365 dias')],
+        'Previsão e validação': [('PRE02','WAPE'),('PRE03','MAE'),('PRE04','Projeção')],
+        'Simulador de margem': [('SIM03','Lucro simulado'),('SIM05','Equilíbrio')],
+        'Qualidade e metodologia': [('DIM03','Linhagem e cobertura'),('DIM01','Filtros')]
+    }
+    links = ''.join('<a href="https://github.com/victorn198/marginops-hex/blob/main/docs/regras-de-negocio.md#regra-'
+                    + key.lower() + '" target="_blank" rel="noopener noreferrer">'+ label +' ('+key+')</a> '
+                    for key,label in guides.get(title, []))
+    trail = '<nav class="dc-rules" aria-label="Conferir as regras de cálculo">Como se calcula? '+links+'</nav>' if links else ''
+    return _dc_HTML(_dc_css + '<main class="dc"><header class="dc-head"><h2>' + _dc_e(title) + '</h2><span class="dc-scope">' + _dc_e(str(scope)) + '</span></header>' + body + trail + '</main>')
 
 def _dc_card(label, value, detail='', cls=''):
     return '<article class="dc-card"><div class="dc-label">'+_dc_e(label)+'</div><div class="dc-value">'+_dc_e(str(value))+'</div><div class="dc-delta '+cls+'">'+_dc_e(str(detail))+'</div></article>'
 
 def _dc_num(value, kind='usd'):
     import math
-    if value is None or not math.isfinite(float(value)): return '—'
-    value=float(value)
+    try: value=float(value)
+    except (ValueError, TypeError): return '—'
+    if not math.isfinite(value): return '—'
     if kind=='pct': return f'{value*100:.1f}%'.replace('.',',')
     if kind=='count': return f'{value:,.0f}'.replace(',','.')
     return (f'US$ {value/1e6:.1f} mi'.replace('.',',') if abs(value)>=1e6 else 'US$ '+f'{value:,.0f}'.replace(',','.'))
@@ -54,9 +68,18 @@ def _dc_delta_plot(frame, dimension):
     return f
 
 def _dc_overview(kpis, mensal, contribuicoes, year, scope, narrative):
+    import math
+    def finite(x):
+        try: val=float(x)
+        except (TypeError,ValueError): return None
+        return val if math.isfinite(val) else None
+    if kpis.empty or finite(kpis.iloc[0]['pedidos']) in (0, None):
+        return _dc_doc('MarginOps · visão executiva',scope,
+                       '<section class="dc-note"><h3>Nenhuma venda neste recorte.</h3><p>Troque o ano, mercado ou categoria e pressione Run. Sem pedidos, margem e ticket não têm denominador.</p></section>')
     r=kpis.iloc[0]; cards=[]
     for field,label,kind in [('receita_liquida','Receita líquida','usd'),('lucro_bruto','Lucro bruto','usd'),('margem_bruta','Margem bruta','pct'),('pedidos','Pedidos','count'),('ticket_medio','Ticket médio','usd')]:
-        a,b=float(r[field]),float(r[field+'_ant']); delta=(a-b)*100 if kind=='pct' else (a/b-1)*100 if b else None
+        a,b=finite(r[field]),finite(r[field+'_ant'])
+        delta=None if a is None or b is None else (a-b)*100 if kind=='pct' else (a/b-1)*100 if b else None
         text='Sem comparação' if delta is None else (f'{delta:+.2f} p.p.' if kind=='pct' else f'{delta:+.1f}%')+f' vs {year-1}'
         semantic=field in ('receita_liquida','lucro_bruto','margem_bruta')
         cards.append(_dc_card(label,_dc_num(a,kind),text.replace('.',',',1),'dc-up' if semantic and delta and delta>0 else 'dc-down' if semantic and delta and delta<0 else ''))
@@ -65,7 +88,13 @@ def _dc_overview(kpis, mensal, contribuicoes, year, scope, narrative):
         prior=str(year-1) in str(name); color='#1a8c79' if 'Lucro' in name else '#345f8b'
         f.add_trace(_dc_go.Scatter(x=df.mes,y=df.valor,name=name,mode='lines',line=dict(color=color,width=1.6 if prior else 2.4,dash='dot' if prior else 'solid'),hovertemplate='%{x}<br>US$ %{y:,.0f}<extra>%{fullData.name}</extra>'))
     f.update_yaxes(tickformat='.2s');f.update_xaxes(categoryorder='array',categoryarray=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'])
-    body='<div class="dc-kpis">'+''.join(cards)+'</div>'
+    atual, anterior = finite(r['lucro_bruto']), finite(r['lucro_bruto_ant'])
+    frase = 'Sem lucro bruto comparável nos dois anos.'
+    if atual is not None and anterior is not None:
+        dif = atual-anterior
+        frase = ('O lucro bruto caiu ' if dif<0 else 'O lucro bruto aumentou ' if dif>0 else 'O lucro bruto não variou: ') + _dc_num(abs(dif)) + ' em relação a ' + str(year-1) + '.'
+    body='<section class="dc-note dc-decision"><h3>'+_dc_e(frase)+'</h3><p>Confira a margem ao lado do valor absoluto. Em Motores, veja quais categorias mais contribuíram para a mudança.</p></section>'
+    body+='<div class="dc-kpis">'+''.join(cards)+'</div>'
     body+='<div class="dc-grid dc-three">'+_dc_plot(f,'Receita e lucro bruto · meses',290)+_dc_plot(_dc_delta_plot(contribuicoes,'Categoria'),'Δ lucro bruto · categorias',290)+_dc_plot(_dc_delta_plot(contribuicoes,'Mercado'),'Δ lucro bruto · mercados',290)+'</div>'
     body+='<div class="dc-caption">Contoso · dados sintéticos · valores em USD. Pontilhado: ano anterior. Selecione o recorte acima e pressione Run.</div>'+_dc_details('Leitura detalhada do recorte',narrative)
     return _dc_doc('MarginOps · visão executiva',scope,body)
