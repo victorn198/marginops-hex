@@ -4,6 +4,8 @@
 
 Projeto de Victor Nogueira em SQL, Python e Hex. **[Explorar o aplicativo no Hex](https://app.hex.tech/019fb7c2-0139-75db-a781-a6d19adf4a2e/app/034qivrUc5i5OGHBvR7b6o/latest)** · **[Ver a decisão e a conta, sem abrir o Hex](docs/business-case-study.md#teste-de-uma-proposta-de-promoção)**
 
+**Para conferir um indicador:** [32 regras de negócio, por pergunta](docs/regras-de-negocio.md) · [Quatro conferências com números da fonte](docs/conferencias-de-negocio.md).
+
 ![Simulação sobre 2025: 5% de desconto adicional, 10% de aumento do custo e 15% de aumento do volume. O painel mostra lucro bruto de US$ 160,9 milhões e perda de US$ 7,2 milhões em relação à base.](outputs/screens/published-scenario.png)
 
 *Captura de uma publicação anterior do simulador, com todos os mercados e categorias. O painel arredonda o volume de equilíbrio para 20,1%; o cálculo independente é 20,1455%.*

@@ -10,3 +10,5 @@
 **Saída.** Trecho de célula Python/SQL revisado e, quando a prévia for realmente exercitada, evidência identificando a aba e os filtros. Não sobrescreva capturas antigas para simular uma execução nova.
 
 **Aceite.** Um revisor abre a aba na prévia, altera o ano ou cenário, usa **Run** e compara a saída recalculada com a referência independente para o mesmo filtro. Sem acesso à prévia, registre o teste pendente; não declare a aba publicada ou validada visualmente.
+
+**Revisão de decisões e conferência pelo stakeholder:** [roteiro de células e conexões no editor Hex existente](native/README.md). O catálogo canônico está em [native/rules.py](native/rules.py); gere a cópia consultável com `python tools/render_rules.py`.
