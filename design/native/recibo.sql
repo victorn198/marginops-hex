@@ -11,7 +11,8 @@ WITH selecionado AS (
 ), fatos AS (
   SELECT count(*) AS linhas, count(DISTINCT OrderKey) AS pedidos,
     count(*) FILTER (WHERE Quantity IS NULL OR OrderKey IS NULL OR UnitPrice IS NULL
-                             OR NetPrice IS NULL OR UnitCost IS NULL) AS linhas_invalidas,
+                             OR NetPrice IS NULL OR UnitCost IS NULL OR Quantity <= 0
+                             OR UnitPrice < 0 OR NetPrice < 0 OR UnitCost < 0 OR NetPrice > UnitPrice) AS linhas_invalidas,
     coalesce(sum(Quantity), 0) AS unidades,
     coalesce(sum(Quantity * UnitPrice), 0) AS receita_bruta,
     coalesce(sum(Quantity * NetPrice), 0) AS receita_liquida,
@@ -19,7 +20,7 @@ WITH selecionado AS (
   FROM selecionado
 )
 SELECT {{ ano }} AS ano, {{ mercado }} AS mercado, {{ categoria }} AS categoria, linhas, pedidos,
-  CASE WHEN linhas_invalidas > 0 THEN error('Campos financeiros nulos nos itens do recorte') ELSE unidades END AS unidades,
+  CASE WHEN linhas_invalidas > 0 THEN error('Valores de item inválidos: quantidade, chave, preço, desconto ou custo') ELSE unidades END AS unidades,
   receita_bruta, receita_bruta - receita_liquida AS descontos, receita_liquida, cpv,
   receita_liquida - cpv AS lucro_bruto,
   (receita_liquida - cpv) / nullif(receita_liquida, 0) AS margem_bruta,

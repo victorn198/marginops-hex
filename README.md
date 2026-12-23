@@ -36,3 +36,5 @@ O notebook, os filtros e as seis abas nativas vivem no Hex. O Git contém os dad
 ## Fontes
 
 [Contoso Data Generator (SQLBI)](https://docs.sqlbi.com/contoso-data-generator/) · [Dataset original](https://github.com/sql-bi/Contoso-Data-Generator-V2-Data/releases/tag/ready-to-use-data) · [Regras de preços e custos no gerador](https://github.com/sql-bi/Contoso-Data-Generator-V2/blob/main/DatabaseGenerator/Engine.cs) · [Licença dos dados](DATA_LICENSE) · [Importação e exportação nativas do Hex](https://learn.hex.tech/docs/explore-data/projects/import-export)
+
+**Confiabilidade:** [o que confere, o que divergiu no Hex histórico e o gate independente antes de publicar](docs/auditoria-numerica.md).

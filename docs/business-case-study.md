@@ -70,6 +70,6 @@ Fontes: [SQLBI Contoso](https://docs.sqlbi.com/contoso-data-generator/), [gerado
 
 O aplicativo está [publicado no Hex](https://app.hex.tech/019fb7c2-0139-75db-a781-a6d19adf4a2e/app/034qivrUc5i5OGHBvR7b6o/latest). Filtros e cenários são aplicados pelo botão **Run**. A execução conjunta foi escolhida após o teste de alterações rápidas no modo automático revelar resultados antigos temporariamente misturados a novos.
 
-O teste publicado de 2024, todos os mercados/categorias, concluiu com WAPE ridge de 24,5703% e referência sazonal de 42,1914%, consistentes entre indicadores, tabela e narrativa. Isso também demonstra que a comparação não força a mesma técnica a vencer em todos os recortes.
+**Auditoria da versão histórica exibida:** em 2024, a tabela do Hex mostrou WAPE ridge de 24,5703%, enquanto a reprodução do método documentado dá 19,1808%; em 2025, 8,6267% contra 8,6830%. A referência sazonal fecha nos dois anos. A causa exata do desvio no notebook legado não foi determinada. A [conferência das saídas e critérios de liberação](auditoria-numerica.md) distingue a versão histórica das células corrigidas; não atribua os novos resultados à demo sem conferir a prévia.
 
 Os controles são nativos do Hex. SQL e Python ficam no notebook; o aplicativo apresenta resultados e métodos sem expor os códigos de cada célula. O repositório guarda a preparação e as verificações independentes; não há um arquivo YAML integral disponível no Git que permita reconstruir o projeto Hex.

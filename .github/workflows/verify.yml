@@ -25,5 +25,15 @@ jobs:
       - run: "python -m pip install --only-binary=:all: -r requirements-verify.txt"
       - run: python -m unittest discover -s tests -v
       - run: python tools/verify.py
+      - name: Confrontar células e capturas contra pedidos e itens, sem publicar
+        run: python tools/audit_hex.py
+      - name: Guardar recibo de auditoria numérica
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: marginops-auditoria-${{ github.sha }}
+          path: outputs/local/verification/native-audit.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Preservar os arquivos versionados
         run: git diff --exit-code HEAD --

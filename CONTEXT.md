@@ -13,3 +13,5 @@ Para discutir ferramentas e escala, parta do [benchmark e das alternativas avali
 **Limites de mudança.** O [brief nativo](docs/hex-agent-build-brief.md) fixa o snapshot pelo commit `eb9985f`. Conserve o caminho `data/published/`, a [licença dos dados](DATA_LICENSE) e as evidências antigas. Um novo relatório local comprova uma execução local, não uma nova publicação do Hex. Os diretórios atuais continuam nos mesmos lugares porque scripts, links públicos e o notebook dependem desses caminhos.
 
 **Conferência de negócio:** [índice de regras em português](docs/regras-de-negocio.md) → [recortes reproduzíveis](docs/conferencias-de-negocio.md) → [células nativas para integrar ao Hex](design/native/README.md).
+
+**Validação de ponta a ponta:** veja [auditoria de cálculos e prova de UI](docs/auditoria-numerica.md) e [skill local](.agents/skills/verify-marginops/SKILL.md).

@@ -30,6 +30,8 @@ Com inflação do custo unitário de 10% e crescimento **assumido** do volume de
 ### 4. Quais percentuais ainda não permitem uma decisão?
 
 - **Coortes até 31/12/2025:** dos 731 registros adquiridos em 2025, 127 compraram novamente até o corte (17,37%). A taxa de recompra em 365 dias ainda é **indisponível**, não 17,37% nem zero. Na coorte 2024 já madura foram 360 de 1.102, ou 32,67%. A categoria não filtra essa análise. [Regras e denominadores](regras-de-negocio.md#regra-coo03).
-- **Previsão 2025, todos:** os seis cortes de quatro semanas do último bloco deram WAPE sazonal de **4,4446%**, contra **8,6830%** da ridge. MAE correspondente: US$ 264.526,51 e US$ 516.785,45 por semana. Para esse horizonte, a referência simples errou menos; o mesmo bloco foi usado para escolher o método, não é um segundo teste independente. [Como conferir o WAPE](regras-de-negocio.md#regra-pre02).
+- **Previsão 2025, todos:** a reprodução independente dos seis cortes de quatro semanas do último bloco deu WAPE sazonal de **4,4446%**, contra **8,6830%** da ridge. MAE correspondente: US$ 264.526,51 e US$ 516.785,45 por semana. Para esse horizonte, a referência simples errou menos; o mesmo bloco foi usado para escolher o método, não é um segundo teste independente. [Como conferir o WAPE](regras-de-negocio.md#regra-pre02).
+
+**Qual número aparece no Hex?** A tabela histórica da ridge diverge nos dois anos. Consulte as [diferenças comprovadas e o bloqueio de publicação](auditoria-numerica.md). Os valores de previsão acima descrevem o método reproduzido, não certificam por si a demo atualmente hospedada.
 
 **Reprodução:** a partir da raiz, rode `python -m unittest discover -s tests -v` e `python tools/verify.py`. O recibo independente lê os Parquets; o segundo comando também reconcilia as linhas com pedidos + itens, coortes, ponte, previsões e cenários. A aplicação hospedada só recebe mudanças depois de revisão e publicação no projeto Hex existente.
